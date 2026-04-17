@@ -1,4 +1,4 @@
-#include "EditorTabWidget.h"
+﻿#include "EditorTabWidget.h"
 
 #include <QApplication>
 #include <QDesktopServices>

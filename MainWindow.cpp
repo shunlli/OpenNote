@@ -1,4 +1,4 @@
-#include "MainWindow.h"
+﻿#include "MainWindow.h"
 
 #include <QApplication>
 #include <QCloseEvent>
@@ -10,6 +10,8 @@
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QStatusBar>
+#include <QTextStream>
+#include <QTextCodec>
 
 #include "AboutDialog.h"
 #include "AppDatabase.h"
@@ -48,32 +50,32 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
 void MainWindow::setupMenuBar() {
     QMenu* fileMenu = menuBar()->addMenu("&File");
 
-    fileMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::DocumentNew), "&New",
+    fileMenu->addAction(QIcon::fromTheme("DocumentNew"), "&New",
                         this, &MainWindow::onNewFile, QKeySequence::New);
-    fileMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::DocumentOpen),
-                        "&Open File…", this, &MainWindow::onOpenFile,
+    fileMenu->addAction(QIcon::fromTheme("DocumentOpen"),
+                        "&Open File...", this, &MainWindow::onOpenFile,
                         QKeySequence::Open);
-    fileMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::FolderOpen),
-                        "Open &Folder…", this, &MainWindow::onOpenFolder,
+    fileMenu->addAction(QIcon::fromTheme("FolderOpen"),
+                        "Open &Folder...", this, &MainWindow::onOpenFolder,
                         QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_O));
     fileMenu->addSeparator();
-    fileMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::DocumentSave), "&Save",
+    fileMenu->addAction(QIcon::fromTheme("DocumentSave"), "&Save",
                         this, &MainWindow::onSave, QKeySequence::Save);
-    fileMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::DocumentSaveAs),
-                        "Save &As…", this, &MainWindow::onSaveAs,
+    fileMenu->addAction(QIcon::fromTheme("DocumentSaveAs"),
+                        "Save &As...", this, &MainWindow::onSaveAs,
                         QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_S));
     fileMenu->addAction("Save A&ll", this, &MainWindow::onSaveAll,
                         QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_S));
-    fileMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::DocumentRevert),
+    fileMenu->addAction(QIcon::fromTheme("DocumentRevert"),
                         "&Revert to Saved", this, &MainWindow::onRevertFile);
     fileMenu->addSeparator();
 
     m_recentMenu = fileMenu->addMenu(
-        QIcon::fromTheme(QIcon::ThemeIcon::DocumentOpenRecent), "Recent &Files");
+        QIcon::fromTheme("DocumentOpenRecent"), "Recent &Files");
     refreshRecentFilesMenu();
 
     fileMenu->addSeparator();
-    fileMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::WindowClose),
+    fileMenu->addAction(QIcon::fromTheme("WindowClose"),
                         "&Close Tab", this, &MainWindow::onCloseTab,
                         QKeySequence::Close);
     fileMenu->addAction("Close All Tabs", this, &MainWindow::onCloseAllTabs);
@@ -82,22 +84,22 @@ void MainWindow::setupMenuBar() {
 
     QMenu* editMenu = menuBar()->addMenu("&Edit");
 
-    editMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::EditUndo), "&Undo",
+    editMenu->addAction(QIcon::fromTheme("EditUndo"), "&Undo",
                         this, &MainWindow::onUndo, QKeySequence::Undo);
-    editMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::EditRedo), "&Redo",
+    editMenu->addAction(QIcon::fromTheme("EditRedo"), "&Redo",
                         this, &MainWindow::onRedo, QKeySequence::Redo);
     editMenu->addSeparator();
-    editMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::EditCut), "Cu&t", this,
+    editMenu->addAction(QIcon::fromTheme("EditCut"), "Cu&t", this,
                         &MainWindow::onCut, QKeySequence::Cut);
-    editMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::EditCopy), "&Copy",
+    editMenu->addAction(QIcon::fromTheme("EditCopy"), "&Copy",
                         this, &MainWindow::onCopy, QKeySequence::Copy);
-    editMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::EditPaste), "&Paste",
+    editMenu->addAction(QIcon::fromTheme("EditPaste"), "&Paste",
                         this, &MainWindow::onPaste, QKeySequence::Paste);
-    editMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::EditSelectAll),
+    editMenu->addAction(QIcon::fromTheme("EditSelectAll"),
                         "Select &All", this, &MainWindow::onSelectAll,
                         QKeySequence::SelectAll);
     editMenu->addSeparator();
-    editMenu->addAction("&Find and Replace…", this, &MainWindow::onFindReplace,
+    editMenu->addAction("&Find and Replace...", this, &MainWindow::onFindReplace,
                         QKeySequence(Qt::CTRL | Qt::Key_H));
 
     QMenu* viewMenu = menuBar()->addMenu("&View");
@@ -108,11 +110,11 @@ void MainWindow::setupMenuBar() {
     toggleTree->setCheckable(true);
     toggleTree->setChecked(true);
     viewMenu->addSeparator();
-    viewMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::ZoomIn), "Zoom &In",
+    viewMenu->addAction(QIcon::fromTheme("ZoomIn"), "Zoom &In",
                         this, &MainWindow::onZoomIn, QKeySequence::ZoomIn);
-    viewMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::ZoomOut), "Zoom &Out",
+    viewMenu->addAction(QIcon::fromTheme("ZoomOut"), "Zoom &Out",
                         this, &MainWindow::onZoomOut, QKeySequence::ZoomOut);
-    viewMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::ZoomFitBest),
+    viewMenu->addAction(QIcon::fromTheme("ZoomFitBest"),
                         "&Default Zoom", this, &MainWindow::onZoomReset,
                         QKeySequence(Qt::CTRL | Qt::Key_0));
     viewMenu->addSeparator();
@@ -129,22 +131,22 @@ void MainWindow::setupMenuBar() {
     QMenu* bmMenu = menuBar()->addMenu("&Bookmarks");
     bmMenu->addAction("&Toggle", this, &MainWindow::onToggleBookmark,
                       QKeySequence(Qt::CTRL | Qt::Key_F2));
-    bmMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::GoNext), "&Next", this,
+    bmMenu->addAction(QIcon::fromTheme("GoNext"), "&Next", this,
                       &MainWindow::onNextBookmark, QKeySequence(Qt::Key_F2));
-    bmMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::GoPrevious), "&Previous",
+    bmMenu->addAction(QIcon::fromTheme("GoPrevious"), "&Previous",
                       this, &MainWindow::onPrevBookmark,
                       QKeySequence(Qt::SHIFT | Qt::Key_F2));
     bmMenu->addSeparator();
     bmMenu->addAction("Clear All", this, &MainWindow::onClearBookmarks);
 
     QMenu* helpMenu = menuBar()->addMenu("&Help");
-    helpMenu->addAction(QIcon::fromTheme("emblem-system"), "&Preferences…", this,
+    helpMenu->addAction(QIcon::fromTheme("emblem-system"), "&Preferences...", this,
                         &MainWindow::onPreferences,
                         QKeySequence(Qt::CTRL | Qt::Key_Comma));
     helpMenu->addSeparator();
-    helpMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::HelpAbout),
+    helpMenu->addAction(QIcon::fromTheme("HelpAbout"),
                         "&About OpenNote", this, &MainWindow::onAbout);
-    helpMenu->addAction(QIcon::fromTheme(QIcon::ThemeIcon::HelpAbout),
+    helpMenu->addAction(QIcon::fromTheme("HelpAbout"),
                         "About &Qt", qApp, &QApplication::aboutQt);
 }
 
@@ -439,8 +441,8 @@ void MainWindow::onAutoSaveTick() {
 
 void MainWindow::onCurrentFileChanged(const QString& filePath, Language lang) {
     setWindowTitle(filePath.isEmpty()
-                       ? "OpenNote — untitled"
-                       : "OpenNote — " + QFileInfo(filePath).fileName());
+                       ? "OpenNote - untitled"
+                       : "OpenNote - " + QFileInfo(filePath).fileName());
 
     m_langLabel->setText(languageName(lang));
 
@@ -543,8 +545,9 @@ void MainWindow::buildFontMenu() {
         QFontDatabase::systemFont(QFontDatabase::FixedFont).family();
     const QString active = saved.isEmpty() ? system : saved;
 
-    for (const QString& family : QFontDatabase::families()) {
-        if (!QFontDatabase::isFixedPitch(family)) continue;
+    QFontDatabase fb;
+    for (const QString& family : fb.families()) {
+        if (!fb.isFixedPitch(family)) continue;
         QAction* act = m_fontMenu->addAction(family);
         act->setCheckable(true);
         act->setActionGroup(m_fontGroup);
@@ -579,8 +582,10 @@ QString MainWindow::autoDetectFileUnicode(const QString& filePath) {
 
     QString sample = in.read(4);
 
-    QStringConverter::Encoding enc = in.encoding();
-    QString encodingName = QStringConverter::nameForEncoding(enc);
+    // QStringConverter::Encoding enc = in.encoding();
+    // QString encodingName = QStringConverter::nameForEncoding(enc);
+    QTextCodec* codec = in.codec();
+    QString encodingName = codec ? codec->name() : "";
 
     return encodingName.isEmpty() ? "?" : encodingName;
 }

@@ -1,4 +1,4 @@
-#include "FileTreeWidget.h"
+﻿#include "FileTreeWidget.h"
 
 #include <QApplication>
 #include <QDir>
@@ -10,6 +10,7 @@
 #include <QDesktopServices>
 #include <qmenu.h>
 #include <QProcess>
+#include <QDateTime>
 
 #include "AppDatabase.h"
 #include "MainWindow.h"
@@ -38,8 +39,8 @@ void FileTreeWidget::setupUi() {
         "font-size: 11px; font-weight: bold; letter-spacing: 1px;");
 
     m_folderBtn = new QToolButton(header);
-    m_folderBtn->setIcon(QIcon::fromTheme(QIcon::ThemeIcon::FolderVisiting));
-    m_folderBtn->setToolTip("Open folder…");
+    m_folderBtn->setIcon(QIcon::fromTheme("FolderVisiting"));
+    m_folderBtn->setToolTip("Open folder...");
     m_folderBtn->setStyleSheet("QToolButton { border: none; font-size: 15px; }");
 
     m_refreshBtn = new QToolButton(header);
@@ -124,7 +125,7 @@ void FileTreeWidget::onContextMenuRequested(const QPoint& pos) {
 
     if (isContextMenuItemFile()) {
         // File menu
-        menu.addAction(QIcon::fromTheme(QIcon::ThemeIcon::DocumentOpen),
+        menu.addAction(QIcon::fromTheme("DocumentOpen"),
                       "Open", this, &FileTreeWidget::onOpenFile);
         menu.addAction(QIcon::fromTheme("document-open-remote"),
                       "Open With...", this,
@@ -137,20 +138,20 @@ void FileTreeWidget::onContextMenuRequested(const QPoint& pos) {
         menu.addAction(QApplication::style()->standardIcon(QStyle::SP_TrashIcon),
                       "Delete", this, &FileTreeWidget::onDeleteItem);
         menu.addSeparator();
-        menu.addAction(QIcon::fromTheme(QIcon::ThemeIcon::DialogInformation),
+        menu.addAction(QIcon::fromTheme("DialogInformation"),
                       "Properties", this, &FileTreeWidget::onFileProperties);
     } else {
         // Folder menu
         bool isExpanded = m_treeView->isExpanded(m_contextMenuIndex);
 
-        QAction* expandAct = menu.addAction(QIcon::fromTheme(QIcon::ThemeIcon::GoUp),
+        QAction* expandAct = menu.addAction(QIcon::fromTheme("GoUp"),
                           "Expand", this, &FileTreeWidget::onExpandFolder);
         expandAct->setEnabled(!isExpanded);
-        QAction* collapseAct = menu.addAction(QIcon::fromTheme(QIcon::ThemeIcon::GoDown),
+        QAction* collapseAct = menu.addAction(QIcon::fromTheme("GoDown"),
                           "Collapse", this, &FileTreeWidget::onCollapseFolder);
         collapseAct->setEnabled(isExpanded);
         menu.addSeparator();
-        menu.addAction(QIcon::fromTheme(QIcon::ThemeIcon::FolderOpen),
+        menu.addAction(QIcon::fromTheme("FolderOpen"),
                       "Open in File Manager", this,
                       &FileTreeWidget::onOpenInFileManager);
         menu.addSeparator();
@@ -161,7 +162,7 @@ void FileTreeWidget::onContextMenuRequested(const QPoint& pos) {
         menu.addAction(QApplication::style()->standardIcon(QStyle::SP_TrashIcon),
                       "Delete", this, &FileTreeWidget::onDeleteItem);
         menu.addSeparator();
-        menu.addAction(QIcon::fromTheme(QIcon::ThemeIcon::DialogInformation),
+        menu.addAction(QIcon::fromTheme("DialogInformation"),
                       "Properties", this, &FileTreeWidget::onFileProperties);
     }
 

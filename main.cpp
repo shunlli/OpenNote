@@ -7,7 +7,7 @@ int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
     app.setApplicationName("OpenNote");
     app.setOrganizationName("OpenNote Developers");
-    app.setApplicationVersion(OPENNOTE_VERSION);
+    // app.setApplicationVersion(OPENNOTE_VERSION);
 
     AppDatabase::instance().load();
 

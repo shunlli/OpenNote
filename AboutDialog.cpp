@@ -53,7 +53,7 @@ AboutDialog::AboutDialog(QWidget* parent)
     aboutLayout->addWidget(qtLabel);
 
     auto* copyrightLabel =
-        new QLabel("Copyright © 2026 Tayeb Yassine", aboutPage);
+        new QLabel("Copyright <span>&copy;</span> 2026 Tayeb Yassine", aboutPage);
     copyrightLabel->setAlignment(Qt::AlignHCenter);
     copyrightLabel->setStyleSheet("font-size: 11px; color: #888;");
     aboutLayout->addWidget(copyrightLabel);
@@ -76,11 +76,11 @@ AboutDialog::AboutDialog(QWidget* parent)
 
     auto* creditsLabel = new QLabel(
         "<b>OpenNote</b> is written in C++ 17 and built on top of the following open-source technologies:<br><br>"
-        "• <b>Qt 6</b>: Cross-platform application framework, <a href='https://www.qt.io/licensing'>qt.io/licensing</a>"
+        "&bull; <b>Qt 6</b>: Cross-platform application framework, <a href='https://www.qt.io/licensing'>qt.io/licensing</a>"
         "<br><br>"
         "Icons from the system icon theme, provided by Qt.<br><br>"
         "Developers:<br>"
-        "• Tayeb Yassine: <a href='https://github.com/TayebYassine'>GitHub</a>",
+        "&bull; Tayeb Yassine: <a href='https://github.com/TayebYassine'>GitHub</a>",
         creditsPage);
     creditsLabel->setWordWrap(true);
     creditsLabel->setOpenExternalLinks(true);

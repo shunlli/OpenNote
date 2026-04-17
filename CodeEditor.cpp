@@ -16,7 +16,7 @@ public:
         setCursor(Qt::ArrowCursor);
     }
 
-    [[nodiscard]] QSize sizeHint() const override {
+    QSize sizeHint() const override {
         return {m_editor->lineNumberAreaWidth(), 0};
     }
 

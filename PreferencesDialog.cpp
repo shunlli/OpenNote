@@ -1,4 +1,4 @@
-#include "PreferencesDialog.h"
+﻿#include "PreferencesDialog.h"
 
 #include <QApplication>
 #include <QColorDialog>
@@ -197,7 +197,7 @@ QWidget* PreferencesDialog::buildSyntaxHighlightingTab() {
     }
 
     m_themeCombo->insertSeparator(m_themeCombo->count());
-    m_themeCombo->addItem("Custom…", QVariant());
+    m_themeCombo->addItem("Custom...", QVariant());
 
     themeRow->addWidget(m_themeCombo);
     themeRow->addStretch();

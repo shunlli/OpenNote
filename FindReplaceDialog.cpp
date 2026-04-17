@@ -1,4 +1,4 @@
-#include "FindReplaceDialog.h"
+﻿#include "FindReplaceDialog.h"
 
 #include <QFormLayout>
 #include <QGridLayout>
@@ -27,7 +27,7 @@ void FindReplaceDialog::setupUi() {
 
     formLayout->addWidget(new QLabel("Find"), 0, 0, Qt::AlignRight);
     m_findEdit = new QLineEdit(this);
-    m_findEdit->setPlaceholderText("Search text…");
+    m_findEdit->setPlaceholderText("Search text...");
     formLayout->addWidget(m_findEdit, 0, 1);
 
     formLayout->addWidget(new QLabel("Replace with"), 1, 0, Qt::AlignRight);
